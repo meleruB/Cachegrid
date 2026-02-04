@@ -1,0 +1,180 @@
+Question:
+
+I have a problem in C. Is a matrix multiplication problem:
+
+C = B * At
+D = Ct * A
+i = 0
+while (i < N) {
+    y = Ct * x
+    x = C * y
+    i += 1
+}
+y = D * x
+
+A and B are NxN matrix
+x, y are 2 vectors Nx1
+At and Ct are transpose of A and transpose of C
+
+function which handles the logic is:
+
+double* my_solver(int N, const double *A, const double *B, const double *x)
+
+Gemini answer:
+
+#include <stdio.h>
+#include <stdlib.h>
+
+// Helper function for matrix multiplication: C = A * B
+void matrix_multiply(int n, const double *A, const double *B, double *C) {
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            C[i * n + j] = 0.0;
+            for (int k = 0; k < n; k++) {
+                C[i * n + j] += A[i * n + k] * B[k * n + j];
+            }
+        }
+    }
+}
+
+// Helper function for matrix-vector multiplication: y = A * x
+void matrix_vector_multiply(int n, const double *A, const double *x, double *y) {
+    for (int i = 0; i < n; i++) {
+        y[i] = 0.0;
+        for (int j = 0; j < n; j++) {
+            y[i] += A[i * n + j] * x[j];
+        }
+    }
+}
+
+// Helper function to transpose a matrix
+void matrix_transpose(int n, const double *A, double *At) {
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            At[j * n + i] = A[i * n + j];
+        }
+    }
+}
+
+double* my_solver(int N, const double *A, const double *B, const double *x) {
+    double *At = (double*)malloc(N * N * sizeof(double));
+    double *C = (double*)malloc(N * N * sizeof(double));
+    double *Ct = (double*)malloc(N * N * sizeof(double));
+    double *D = (double*)malloc(N * N * sizeof(double));
+    double *y = (double*)malloc(N * sizeof(double));
+    double *xtemp = (double*)malloc(N * sizeof(double)); //Temporary vector for x
+
+    if (!At || !C || !Ct || !D || !y || !xtemp) {
+        fprintf(stderr, "Memory allocation failed!\n");
+        free(At); free(C); free(Ct); free(D); free(y); free(xtemp);
+        return NULL; // Or handle the error as appropriate
+    }
+
+    // 1. Calculate A' (transpose of A)
+    matrix_transpose(N, A, At);
+
+    // 2. Calculate C = B * A'
+    matrix_multiply(N, B, At, C);
+
+    // 3. Calculate C' (transpose of C)
+    matrix_transpose(N, C, Ct);
+
+    // 4. Calculate D = C' * A
+    matrix_multiply(N, Ct, A, D);
+
+    // Copy initial x to xtemp
+    for (int i = 0; i < N; i++) {
+        xtemp[i] = x[i];
+    }
+
+    // 5. Iterative Loop
+    for (int i = 0; i < N; i++) {
+        // y = C' * x
+        matrix_vector_multiply(N, Ct, xtemp, y);
+
+        // x = C * y
+        matrix_vector_multiply(N, C, y, xtemp);  // Store result in xtemp
+    }
+
+    // 6. Final Calculation: y = D * x
+    matrix_vector_multiply(N, D, xtemp, y);
+
+    //Free allocated memory
+    free(At);
+    free(C);
+    free(Ct);
+    free(D);
+    free(xtemp);
+
+    return y;
+}
+
+
+ChatGPT4 answer:
+
+#include "utils.h"
+
+#include <stdlib.h>
+#include <string.h>
+
+void transpose(int N, double* src, double* dst) {
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            dst[j * N + i] = src[i * N + j];
+        }
+    }
+}
+
+void matrix_mult(int N, double* A, double* B, double* C) {
+    memset(C, 0, N * N * sizeof(double));
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            for (int k = 0; k < N; k++) {
+                C[i * N + j] += A[i * N + k] * B[k * N + j];
+            }
+        }
+    }
+}
+
+void matrix_vector_mult(int N, double* A, double* x, double* y) {
+    memset(y, 0, N * sizeof(double));
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            y[i] += A[i * N + j] * x[j];
+        }
+    }
+}
+
+double* my_solver(int N, double *A, double *B, double *x) {
+    double *At = malloc(N * N * sizeof(double));
+    double *C = malloc(N * N * sizeof(double));
+    double *Ct = malloc(N * N * sizeof(double));
+    double *D = malloc(N * N * sizeof(double));
+    double *y = malloc(N * sizeof(double));
+    double *tempX = malloc(N * sizeof(double));
+
+    transpose(N, A, At);
+
+    matrix_mult(N, B, At, C);
+
+    transpose(N, C, Ct);
+
+    matrix_mult(N, Ct, A, D);
+
+    memcpy(tempX, x, N * sizeof(double));
+
+    for (int i = 0; i < N; i++) {
+        matrix_vector_mult(N, Ct, tempX, y);
+        matrix_vector_mult(N, C, y, tempX);
+    }
+
+    matrix_vector_mult(N, D, tempX, y);
+
+    free(At);
+    free(C);
+    free(Ct);
+    free(D);
+    free(tempX);
+
+    return y;
+}

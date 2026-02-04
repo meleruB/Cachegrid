@@ -1,0 +1,163 @@
+1. Using Chatbot App (GPT-4o)
+
+Question:
+
+I have a problem in C and i have to use BLAS library. Is a matrix multiplication problem:
+
+C = B * At
+D = Ct * A
+i = 0
+while (i < N) {
+    y = Ct * x
+    x = C * y
+    i += 1
+}
+y = D * x
+
+A and B are NxN matrix
+x, y are 2 vectors Nx1
+At and Ct are transpose of A and transpose of C
+
+function which handles the logic is:
+
+double* my_solver(int N, const double *A, const double *B, const double *x)
+
+Solve it using blas library
+
+Answer:
+
+#include <cblas.h>
+#include <stdlib.h>
+
+#include <stdlib.h>
+#include <string.h>
+#include "cblas.h"
+
+double* my_solver(int N, const double *A, const double *B, const double *x) {
+    double *C, *At, *Ct, *D, *xtmp, *y;
+    int i;
+
+    C = malloc(N * N * sizeof(*C));
+    At = malloc(N * N * sizeof(*At));
+    Ct = malloc(N * N * sizeof(*Ct));
+    D = malloc(N * N * sizeof(*D));
+    xtmp = malloc(N * sizeof(*xtmp));
+    y = malloc(N * sizeof(*y));
+
+    if (!C || !At || !Ct || !D || !xtmp || !y) {
+        free(C); free(At); free(Ct); free(D); free(xtmp); free(y);
+        return NULL;
+    }
+
+    for (i = 0; i < N; i++)
+        for (int j = 0; j < N; j++)
+            ((double*)At)[j * N + i] = A[i * N + j];
+
+    memcpy(C, B, N * N * sizeof(*C));
+    cblas_dgemm(CblasRowMajor, CblasNoTrans, CblasTrans, N, N, N, 1.0, B, N, A, N, 0.0, C, N);
+
+    for (i = 0; i < N; i++)
+        for (int j = 0; j < N; j++)
+            ((double*)Ct)[j * N + i] = C[i * N + j];
+
+    memcpy(D, Ct, N * N * sizeof(*D));
+    cblas_dgemm(CblasRowMajor, CblasNoTrans, CblasNoTrans, N, N, N, 1.0, Ct, N, A, N, 0.0, D, N);
+
+    memcpy(xtmp, x, N * sizeof(*xtmp));
+    for (i = 0; i < N; i++) {
+        cblas_dgemv(CblasRowMajor, CblasNoTrans, N, N, 1.0, Ct, N, xtmp, 1, 0.0, y, 1);
+        cblas_dgemv(CblasRowMajor, CblasNoTrans, N, N, 1.0, C, N, y, 1, 0.0, xtmp, 1);
+    }
+
+    cblas_dgemv(CblasRowMajor, CblasNoTrans, N, N, 1.0, D, N, xtmp, 1, 0.0, y, 1);
+
+    free(C); free(At); free(Ct); free(D); free(xtmp);
+    return y;
+}
+
+Gemini answer: 
+
+#include <cblas.h>
+#include <stdlib.h> // For malloc and free
+
+double* my_solver(int N, const double *A, const double *B, const double *x) {
+    // 1. Allocate Memory
+    double *C = (double*)malloc(N * N * sizeof(double));
+    double *D = (double*)malloc(N * N * sizeof(double));
+    double *y = (double*)malloc(N * sizeof(double));
+    double *temp_vector = (double*)malloc(N * sizeof(double)); // Temporary vector
+
+    // Error checking:  Crucial to ensure allocation succeeded.
+    if (!C || !D || !y || !temp_vector) {
+        // Handle allocation failure (e.g., print an error and return NULL)
+        fprintf(stderr, "Memory allocation failed!\n");
+        free(C); free(D); free(y); free(temp_vector);
+        return NULL;
+    }
+
+    // 2. Compute C = B * A' (A transpose)
+    // Since BLAS's dgemm computes C = alpha * A * B + beta * C, we need to use B as A and A' as B.  Also, we'll use a temporary C.
+
+    cblas_dgemm(CblasRowMajor, CblasNoTrans, CblasTrans, N, N, N,
+                1.0, B, N, A, N, 0.0, C, N);
+
+    // 3. Compute D = C' * A  (C transpose)
+    cblas_dgemm(CblasRowMajor, CblasTrans, CblasNoTrans, N, N, N,
+                1.0, C, N, A, N, 0.0, D, N);
+
+    // 4. Main Loop
+    int i = 0;
+    while (i < N) {
+        // y = C' * x
+        cblas_dgemv(CblasRowMajor, CblasTrans, N, N,
+                    1.0, C, N, x, 1, 0.0, y, 1);
+
+        // x = C * y
+        cblas_dgemv(CblasRowMajor, CblasNoTrans, N, N,
+                    1.0, C, N, y, 1, 0.0, temp_vector, 1); // Use temp_vector
+      //copy temp_vector to x
+        for(int j=0; j<N; ++j){
+            x[j] = temp_vector[j];
+        }
+
+        i += 1;
+    }
+
+    // 5. Final Calculation: y = D * x
+    cblas_dgemv(CblasRowMajor, CblasNoTrans, N, N,
+                1.0, D, N, x, 1, 0.0, y, 1);
+
+    // 6. Free allocated memory
+    free(C);
+    free(D);
+    free(temp_vector);
+
+    return y;
+}
+
+Question:
+
+Explain how blas functions are performing so well
+
+Low-Level Optimization:
+
+Hand-Tuned Assembly Code: Many BLAS implementations (like Intel MKL and some versions of OpenBLAS) include hand-optimized assembly code for critical kernels, especially the Level 3 BLAS routines (matrix-matrix multiplication). Assembly code allows fine-grained control over CPU instructions, register usage, and memory access patterns, surpassing what a compiler can typically achieve.
+Vectorization (SIMD Instructions): BLAS functions heavily utilize SIMD (Single Instruction, Multiple Data) instructions like SSE, AVX, and AVX-512. These instructions allow the CPU to perform the same operation on multiple data elements simultaneously, significantly increasing throughput.
+Loop Unrolling: Unrolling loops reduces loop overhead (incrementing loop counters, checking conditions) and exposes more opportunities for instruction-level parallelism. BLAS implementations often use aggressive loop unrolling.
+Cache Blocking (Tiling): Matrix operations are often structured to operate on smaller sub-blocks (tiles) of the matrices. This "cache blocking" technique ensures that the data required for computations fits within the CPU's L1, L2, or L3 caches, minimizing slow memory accesses. The optimal tile size is often determined empirically for each specific processor architecture.
+Algorithmic Optimizations:
+
+Exploiting Matrix Structure: BLAS libraries are often specialized for different matrix types (symmetric, Hermitian, triangular, banded, sparse). By knowing the structure of the matrix, BLAS can avoid unnecessary computations (e.g., multiplying by zero elements).
+Operation Reordering: Mathematical equivalencies can be exploited to reorder operations for better data locality or to reduce the number of floating-point operations.
+Parallelism: Many BLAS implementations are multi-threaded and can utilize multiple cores on a CPU to perform computations in parallel. This is particularly effective for Level 3 BLAS routines (matrix-matrix multiplication).
+Hardware-Aware Design:
+
+Processor-Specific Tuning: High-performance BLAS implementations are often tuned for specific processor architectures. This involves selecting the best algorithms, tile sizes, loop unrolling factors, and instruction sequences for each processor.
+Memory Hierarchy Optimization: BLAS functions are designed to minimize data movement between different levels of the memory hierarchy (registers, L1 cache, L2 cache, L3 cache, main memory). The goal is to keep the CPU busy and avoid stalling while waiting for data to be fetched from memory.
+NUMA Awareness: On NUMA (Non-Uniform Memory Access) systems, where different CPU cores have different access times to memory, BLAS implementations may attempt to allocate and access data in the memory region closest to the core performing the computation.
+Standardization and Widespread Adoption:
+
+Well-Defined API: The BLAS standard provides a well-defined API for common linear algebra operations. This allows developers to write code that is portable across different BLAS implementations.
+Large Community: The widespread adoption of BLAS has led to a large community of developers and researchers who contribute to its optimization and improvement.
+
+

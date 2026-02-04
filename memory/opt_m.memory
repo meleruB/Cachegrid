@@ -1,0 +1,136 @@
+==1413243== Memcheck, a memory error detector
+==1413243== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1413243== Using Valgrind-3.22.0-bd4db67b1d-20231031 and LibVEX; rerun with -h for copyright info
+==1413243== Command: ./tema3_opt_m ../input/input_valgrind
+==1413243== Parent PID: 1413093
+==1413243== 
+--1413243-- 
+--1413243-- Valgrind options:
+--1413243--    --tool=memcheck
+--1413243--    -v
+--1413243--    --leak-check=full
+--1413243--    --log-file=opt.memory
+--1413243-- Contents of /proc/version:
+--1413243--   Linux version 4.18.0-553.5.1.el8_10.x86_64 (mockbuild@iad1-prod-build001.bld.equ.rockylinux.org) (gcc version 8.5.0 20210514 (Red Hat 8.5.0-22) (GCC)) #1 SMP Thu Jun 6 09:41:19 UTC 2024
+--1413243-- 
+--1413243-- Arch and hwcaps: AMD64, LittleEndian, amd64-cx16-lzcnt-rdtscp-sse3-ssse3-avx-avx2-bmi-f16c-rdrand
+--1413243-- Page sizes: currently 4096, max supported 4096
+--1413243-- Valgrind library directory: /usr/libexec/valgrind
+--1413243-- Reading syms from /export/home/acs/stud/b/bogdan_mihai.meleru/asc-public-master/assignments/3-optimizari/src/tema3_opt_m
+--1413243-- Reading syms from /usr/lib64/ld-2.28.so
+--1413243-- Warning: cross-CU LIMITATION: some inlined fn names
+--1413243-- might be shown as UnknownInlinedFun
+--1413243-- Reading syms from /usr/libexec/valgrind/memcheck-amd64-linux
+--1413243--    object doesn't have a dynamic symbol table
+--1413243-- Scheduler: using generic scheduler lock implementation.
+--1413243-- Reading suppressions file: /usr/libexec/valgrind/default.supp
+==1413243== embedded gdbserver: reading from /tmp/vgdb-pipe-from-vgdb-to-1413243-by-bogdan_mihai.meleru-on-fep8.grid.pub.ro
+==1413243== embedded gdbserver: writing to   /tmp/vgdb-pipe-to-vgdb-from-1413243-by-bogdan_mihai.meleru-on-fep8.grid.pub.ro
+==1413243== embedded gdbserver: shared mem   /tmp/vgdb-pipe-shared-mem-vgdb-1413243-by-bogdan_mihai.meleru-on-fep8.grid.pub.ro
+==1413243== 
+==1413243== TO CONTROL THIS PROCESS USING vgdb (which you probably
+==1413243== don't want to do, unless you know exactly what you're doing,
+==1413243== or are doing some strange experiment):
+==1413243==   /usr/libexec/valgrind/../../bin/vgdb --pid=1413243 ...command...
+==1413243== 
+==1413243== TO DEBUG THIS PROCESS USING GDB: start GDB like this
+==1413243==   /path/to/gdb ./tema3_opt_m
+==1413243== and then give GDB the following command
+==1413243==   target remote | /usr/libexec/valgrind/../../bin/vgdb --pid=1413243
+==1413243== --pid is optional if only one valgrind process is running
+==1413243== 
+==1413243== Downloading debug info for /usr/libexec/valgrind/memcheck-amd64-linux...
+--1413243--   Considering /export/home/acs/stud/b/bogdan_mihai.meleru/.cache/debuginfod_client/03aabbf1bb673795c67aa245f7de83e906755b24/debuginfo ..
+--1413243--   .. CRC is valid
+==1413243== Successfully downloaded debug file for /usr/libexec/valgrind/memcheck-amd64-linux
+==1413243== Downloading debug info for /export/home/acs/stud/b/bogdan_mihai.meleru/.cache/debuginfod_client/03aabbf1bb673795c67aa245f7de83e906755b24/debuginfo...
+--1413243--   Considering /export/home/acs/stud/b/bogdan_mihai.meleru/.cache/debuginfod_client/960a511582f4638d058de41e70b505ae3d7b12b7/debuginfo ..
+--1413243--   .. build-id is valid
+==1413243== Successfully downloaded debug file for /export/home/acs/stud/b/bogdan_mihai.meleru/.cache/debuginfod_client/03aabbf1bb673795c67aa245f7de83e906755b24/debuginfo
+--1413243-- REDIR: 0x4004400 (ld-linux-x86-64.so.2:strlen) redirected to 0x580d2e42 (vgPlain_amd64_linux_REDIR_FOR_strlen)
+--1413243-- REDIR: 0x4002d80 (ld-linux-x86-64.so.2:index) redirected to 0x580d2e5c (vgPlain_amd64_linux_REDIR_FOR_index)
+--1413243-- Reading syms from /usr/libexec/valgrind/vgpreload_core-amd64-linux.so
+--1413243-- Reading syms from /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so
+==1413243== WARNING: new redirection conflicts with existing -- ignoring it
+--1413243--     old: 0x04004400 (strlen              ) R-> (0000.0) 0x580d2e42 vgPlain_amd64_linux_REDIR_FOR_strlen
+--1413243--     new: 0x04004400 (strlen              ) R-> (2007.0) 0x04c42300 strlen
+--1413243-- REDIR: 0x4002fb0 (ld-linux-x86-64.so.2:strcmp) redirected to 0x4c434c0 (strcmp)
+--1413243-- REDIR: 0x4002760 (ld-linux-x86-64.so.2:mempcpy) redirected to 0x4c46ff0 (mempcpy)
+--1413243-- Reading syms from /usr/lib64/libc-2.28.so
+==1413243== Downloading debug info for /usr/lib64/libc-2.28.so...
+--1413243--   Considering /export/home/acs/stud/b/bogdan_mihai.meleru/.cache/debuginfod_client/b81415c1738806b536fb1599d7af2d15bf6a86b7/debuginfo ..
+--1413243--   .. CRC mismatch (computed e36245ad wanted 71bbd9d3)
+==1413243== Server Error
+==1413243== WARNING: new redirection conflicts with existing -- ignoring it
+--1413243--     old: 0x04ee7f50 (memalign            ) R-> (1011.0) 0x04c40d9e memalign
+--1413243--     new: 0x04ee7f50 (memalign            ) R-> (1017.0) 0x04c41527 aligned_alloc
+==1413243== WARNING: new redirection conflicts with existing -- ignoring it
+--1413243--     old: 0x04ee7f50 (memalign            ) R-> (1011.0) 0x04c40d9e memalign
+--1413243--     new: 0x04ee7f50 (memalign            ) R-> (1017.0) 0x04c413bd aligned_alloc
+==1413243== WARNING: new redirection conflicts with existing -- ignoring it
+--1413243--     old: 0x04ee7f50 (memalign            ) R-> (1011.0) 0x04c40d9e memalign
+--1413243--     new: 0x04ee7f50 (memalign            ) R-> (1017.0) 0x04c41527 aligned_alloc
+==1413243== WARNING: new redirection conflicts with existing -- ignoring it
+--1413243--     old: 0x04ee7f50 (memalign            ) R-> (1011.0) 0x04c40d9e memalign
+--1413243--     new: 0x04ee7f50 (memalign            ) R-> (1017.0) 0x04c413bd aligned_alloc
+==1413243== WARNING: new redirection conflicts with existing -- ignoring it
+--1413243--     old: 0x04ee7f50 (memalign            ) R-> (1011.0) 0x04c40d9e memalign
+--1413243--     new: 0x04ee7f50 (memalign            ) R-> (1017.0) 0x04c41527 aligned_alloc
+==1413243== WARNING: new redirection conflicts with existing -- ignoring it
+--1413243--     old: 0x04ee7f50 (memalign            ) R-> (1011.0) 0x04c40d9e memalign
+--1413243--     new: 0x04ee7f50 (memalign            ) R-> (1017.0) 0x04c413bd aligned_alloc
+--1413243-- REDIR: 0x4eec460 (libc.so.6:memmove) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+==1413243== Preferring higher priority redirection:
+--1413243--     old: 0x04ef3800 (__memcpy_avx_unalign) R-> (2018.0) 0x04c44700 __memcpy_avx_unaligned_erms
+--1413243--     new: 0x04ef3800 (__memcpy_avx_unalign) R-> (2018.1) 0x04c46030 memmove
+--1413243-- REDIR: 0x4eeb680 (libc.so.6:strncpy) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eeca40 (libc.so.6:strcasecmp) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eeadf0 (libc.so.6:strcat) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eeb710 (libc.so.6:rindex) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eee210 (libc.so.6:rawmemchr) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4f32420 (libc.so.6:wmemchr) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4f31d40 (libc.so.6:wcscmp) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eec690 (libc.so.6:mempcpy) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eec3c0 (libc.so.6:bcmp) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eeb5e0 (libc.so.6:strncmp) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eeaf00 (libc.so.6:strcmp) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eec590 (libc.so.6:memset) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4f31cc0 (libc.so.6:wcschr) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eeb4d0 (libc.so.6:strnlen) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eeb040 (libc.so.6:strcspn) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eecae0 (libc.so.6:strncasecmp) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eeafb0 (libc.so.6:strcpy) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eecd20 (libc.so.6:memcpy@@GLIBC_2.14) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4f337c0 (libc.so.6:wcsnlen) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eeb790 (libc.so.6:strpbrk) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eeae80 (libc.so.6:index) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eeb450 (libc.so.6:strlen) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4ef2d80 (libc.so.6:memrchr) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eecb80 (libc.so.6:strcasecmp_l) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eec330 (libc.so.6:memchr) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4f31e90 (libc.so.6:wcslen) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eeba50 (libc.so.6:strspn) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eec9b0 (libc.so.6:stpncpy) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eec920 (libc.so.6:stpcpy) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eee2a0 (libc.so.6:strchrnul) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4eecc20 (libc.so.6:strncasecmp_l) redirected to 0x4a3277b (_vgnU_ifunc_wrapper)
+--1413243-- REDIR: 0x4ef9a30 (libc.so.6:__strrchr_avx2) redirected to 0x4c41c90 (rindex)
+--1413243-- REDIR: 0x4ee71e0 (libc.so.6:malloc) redirected to 0x4c3910f (malloc)
+==1413243== Downloading debug info for /export/home/acs/stud/b/bogdan_mihai.meleru/asc-public-master/assignments/3-optimizari/src/tema3_opt_m...
+==1413243== Server query failed: No such file or directory
+--1413243-- REDIR: 0x4eebf60 (libc.so.6:__GI_strstr) redirected to 0x4c471d0 (__strstr_sse2)
+--1413243-- REDIR: 0x4ee7870 (libc.so.6:free) redirected to 0x4c3c459 (free)
+--1413243-- REDIR: 0x4ee8010 (libc.so.6:calloc) redirected to 0x4c408d9 (calloc)
+--1413243-- REDIR: 0x4ef4340 (libc.so.6:__memset_avx2_unaligned_erms) redirected to 0x4c45f20 (memset)
+--1413243-- REDIR: 0x4ef3800 (libc.so.6:__memcpy_avx_unaligned_erms) redirected to 0x4c46030 (memmove)
+--1413243-- REDIR: 0x4ef6600 (libc.so.6:__strchrnul_avx2) redirected to 0x4c46b20 (strchrnul)
+--1413243-- REDIR: 0x4ef70e0 (libc.so.6:__strlen_avx2) redirected to 0x4c421e0 (strlen)
+--1413243-- REDIR: 0x4ef37e0 (libc.so.6:__mempcpy_avx_unaligned_erms) redirected to 0x4c46c30 (mempcpy)
+==1413243== 
+==1413243== HEAP SUMMARY:
+==1413243==     in use at exit: 0 bytes in 0 blocks
+==1413243==   total heap usage: 13 allocs, 13 frees, 8,976,212 bytes allocated
+==1413243== 
+==1413243== All heap blocks were freed -- no leaks are possible
+==1413243== 
+==1413243== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

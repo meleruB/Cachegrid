@@ -1,0 +1,52 @@
+Readme Bogdan-Mihai Meleru
+
+Cachegrid explicatii:
+
+BLAS:
+- irefs: 498,853,277
+- drefs: 185,091,115  (175,825,019 rd   + 9,266,096 wr)
+- branches: 12,445,055  ( 12,108,400 cond +   336,655 ind)
+
+NEOPT:
+- irefs: 9,658,474,033
+- drefs: 5,154,236,063  (4,888,434,772 rd   + 265,801,291 wr)
+- branches: 267,106,841  (  266,785,152 cond +     321,689 ind)
+
+OPT:
+- irefs: 5,475,426,059
+- drefs: 2,861,515,725  (2,589,555,190 rd   + 271,960,535 wr)
+- branches: 172,660,473  (  172,339,586 cond +     320,887 ind)
+
+
+Rezultatele arata ca varianta BLAS, cea mai bine optimizata, are cele mai mici valori ale referintelor si ramificarilor, fiind cea mai eficienta. Varianta neoptimizata (NEOPT) are de mii de ori mai mult de aceste valori, indicand o executie foarte ineficienta si consum mare de resurse. Varianta optimizata (OPT) are valorile cele mai mici dintre cele trei, demonstrand ca optimizarile aduse sunt eficiente si limiteaza cheltuielile de memorie si control.
+
+Comparatie NEOPT - OPT:
+
+
+Rezultatele indica clar ca versiunea neoptimizata (NEOPT) face de sute de ori mai multe referinte la memorie si are mult mai multe ramificatii fata de varianta optimizata (OPT). Aceasta din urma foloseste tehnici precum blocking si transpunere, care reduc accesul repetat la memorie si elimina ramificarile inutile, imbunatatind considerabil performanta.
+
+Diferenta majora intre cele doua implementari este modul in care gestioneaza accesul la memorie si fluxul de instructiuni. Varianta optimizata minimizeaza aceste operatiuni, utilizand resursele eficient, ceea ce duce la o performanta mai mare si o utilizare mai mica a resurselor procesorului.
+
+
+Grafice:
+
+Pentru grafice inputul utilizat este:
+
+200 123
+400 290
+600 456
+800 690
+1000 789
+
+Se poate observa din graficul din arhive (Grafic_comaprativ) cum cea mai buna soluție este cea care utilizează biblioteca BLAS. Aceasta biblioteca vine cu diverse optimizări pentru funcțiile pe care le implementează. Cele doua funcții utilizate cblas_dgemm si cblas_dgemm sunt optimizate pentru înmulțirea de matrice x matrice si matrice x vector. Totodata, transpunerea matricilor este si ea optimizata si utilizata prin parametrii CblasNoTrans si CblasTrans.
+
+Varianta Neoptimizata este cea care performează cel mai lent din punct de vedere al timpului de rulare. Se poate observa ca odată cu creșterea dimensiunii matricilor si vectorilor acestea impactează timpul de rulare, ceea ce înseamnă ca modul de utilizare al CPU-ului si al memoriei este unul ineficient.
+
+Varianta optimizata performează mai bine decât cea neoptimizata pentru ca accesul la memorie / utilizarea CPU-ului sunt optimizate prin diferite tehnici cum ar fi: loop unrolling, interschimbarea buclelor. 
+
+BLAS -> Așa cum am menționat si în explicațiile comparative, aceasta versiune a implementării înmulțirii de matrici din enunț este cea mai eficiența. Vine cu foarte multe funcții optimizate ce pot fi folosite pentru rezolvarea diverselor calcule cu matrici. Totodata se poate observa si din cachegrid cât de bine performează în ceea ce privește utilizarea cache-ului, este optimizat atât din punct de vedere al utilizării memoriei cât si a cache-ului.
+
+NEOPT -> Varianta implementată rudimentar, unde inmultirile de matrici / transpusele, adunările sunt implementate clasic, cu for-uri simple, fără a optimiza accesul la memorie, fără a optimiza accesul la cache. De la aceasta versiune neoptimizata am pornit implementarea pentru versiunea optimizata.
+
+OPT -> În versiunea optimizata am adus câteva îmbunătățiri pentru a scădea timpul de procesare si a optimiza accesul la memorie: loop unrolling, interschimbarea lookurilor interne înmulțirii matricilor. Loop unrolling ajută la reducerea overhead-ului din buclă, deoarece numărul de verificări și incrementează sunt mai mici. Permite procesorului să execute mai multe operațiuni în paralel, ceea ce duce la îmbunătățirea performanței și o utilizare mai eficientă a procesorului. Interschimbarea ordinii ijkajuta la accesarea datelor în mod secvențial, reducând cache misses și incrementând fluxul de date. În plus, poate ajuta la îmbunătățirea accesului la memorie și la optimizarea cache-ului CPU, ceea ce duce la o creștere a vitezei de procesare.
+
